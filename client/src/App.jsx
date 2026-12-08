@@ -1,19 +1,14 @@
+import AdminChat from "./view/Admin";
+import Chat from "./view/Chat";
+import Login from "./view/Login";
 
-import AdminChat from "./view/Admin"
-import Chat from "./view/Chat"
-import Login from "./view/Login"
-
-
-function App() {
-
-
-  return (
-    <>
-      <Login></Login>
-      <Chat></Chat>
-      <AdminChat></AdminChat>
-    </>
-  )
+export default function App() {
+  switch (window.location.pathname) {
+    case "/login":
+      return <Login />;
+    case "/admin/chat":
+      return <AdminChat />;
+    default:
+      return <Chat />;
+  }
 }
-
-export default App
