@@ -1,7 +1,17 @@
+import { useState } from "react";
 import Logo from "../assets/Logo.png"
 import Banner from "../assets/illustration.png"
+import { useNavigate } from "react-router";
 
 export default function Login() {
+  const [username, setUsername] = useState("");
+  const navigate = useNavigate()
+
+  function handleEnter(e) {
+    e.preventDefault();
+    localStorage.setItem("username", username)
+    navigate("/chat")
+  }
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-white">
       {/* Left Section - Login Form */}
@@ -26,13 +36,13 @@ export default function Login() {
           </div>
 
           {/* Login Form */}
-          <form className="space-y-5">
+          <form onSubmit={handleEnter} className="space-y-5">
             <div>
               <label className="block text-sm font-semibold text-[#10233E] mb-2">
                 Username
               </label>
 
-              <input
+              <input onChange={(e) => setUsername(e.target.value)}
                 type="text"
                 name="username"
                 placeholder="Enter your username"

@@ -1,4 +1,3 @@
-import Navbar from "../components/Navbar";
 import { useEffect, useState } from "react";
 import { socket } from "../socket/socket";
 
@@ -49,7 +48,6 @@ export default function Chat() {
 
   return (
     <div className="min-h-screen bg-[#EAF7FC]">
-      <Navbar></Navbar>
 
       {/* Main Content */}
       <main className="max-w-5xl mx-auto px-4 py-8">

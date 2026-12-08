@@ -1,14 +1,19 @@
-import AdminChat from "./view/Admin";
-import Chat from "./view/Chat";
-import Login from "./view/Login";
+import BaseLayout from "./components/BaseLayout";
+import Admin from "./view/Admin";
+import Chat from "./view/Chat"
+import Login from "./view/Login"
+import { BrowserRouter, Route, Routes } from "react-router";
 
 export default function App() {
-  switch (window.location.pathname) {
-    case "/login":
-      return <Login />;
-    case "/admin/chat":
-      return <AdminChat />;
-    default:
-      return <Chat />;
-  }
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route element={<BaseLayout />}>
+          <Route path="/chat" element={<Chat />} />
+          <Route path="/admin" element={<Admin />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  )
 }
