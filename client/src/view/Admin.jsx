@@ -1,4 +1,5 @@
 import Navbar from "../components/Navbar";
+import { io } from "socket.io-client";
 
 export default function AdminChat() {
   return (
