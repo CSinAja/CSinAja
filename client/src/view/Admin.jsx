@@ -1,11 +1,9 @@
-import Navbar from "../components/Navbar";
 import { io } from "socket.io-client";
 
-export default function AdminChat() {
+export default function Admin() {
   return (
     <div className="min-h-screen bg-[#EAF7FC]">
 
-    <Navbar></Navbar>
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 py-8">
