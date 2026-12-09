@@ -27,6 +27,20 @@ export default function Login() {
 
     async function handleLogin(e) {
         e.preventDefault()
+
+        // validasi: username & password wajib diisi
+        if (!username.trim() || !password) {
+            Toastify({
+                text: "Username dan password wajib diisi.",
+                duration: 2500,
+                close: true,
+                gravity: "bottom",
+                position: "right",
+                style: { background: "#EF4444", borderRadius: "12px", fontWeight: 600 },
+            }).showToast();
+            return
+        }
+
         try {
             setLoading(true)
             const { data } = await axios.post(`${baseUrl}/login`, { username: username.trim(), password })
@@ -106,12 +120,12 @@ export default function Login() {
                     <form onSubmit={handleLogin} className="mt-8 space-y-5">
                         <div>
                             <label className="block text-sm font-semibold text-navy mb-2">Username</label>
-                            <input required type="text" value={username} onChange={(e) => setUsername(e.target.value)}
+                            <input type="text" value={username} onChange={(e) => setUsername(e.target.value)}
                                 placeholder="Masukkan username" autoComplete="username" className={inputClass} />
                         </div>
                         <div>
                             <label className="block text-sm font-semibold text-navy mb-2">Password</label>
-                            <input required type="password" value={password} onChange={(e) => setPassword(e.target.value)}
+                            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
                                 placeholder="Masukkan password" autoComplete="current-password" className={inputClass} />
                         </div>
                         <button type="submit" disabled={loading}
