@@ -27,7 +27,15 @@ Buka `http://localhost:5173`.
 | Customer | `customer2` | `customer123` |
 | Customer | `customer3` | `customer123` |
 
-Akun demo dikonfigurasi di `server/app.js`. Untuk deployment, ganti dengan autentikasi dan penyimpanan akun yang sesuai.
+Akun demo dikonfigurasi di `server/config/demoAccounts.js`. Untuk deployment, ganti dengan autentikasi dan penyimpanan akun yang sesuai.
+
+## Fitur Gemini
+
+Salin `server/.env.example` menjadi `server/.env`, lalu isi `GEMINI_API_KEY` dengan API key dari Google AI Studio. Server memakai `GEMINI_MODEL` dari environment, dengan default `gemini-2.5-flash`.
+
+- Jika semua agen CS offline, customer menerima balasan otomatis. Tanpa API key atau saat API gagal, server mengirim balasan fallback.
+- Agen dapat memakai tombol **Saran Balasan AI** pada `/admin/chat`; pilihan sarannya masuk ke kolom draft dan tidak langsung terkirim.
+- Endpoint `POST /api/conversations/:conversationId/smart-replies` memerlukan token sesi agen melalui header `Authorization: Bearer <token>`.
 
 ## Fitur chat
 
