@@ -1,1 +1,22 @@
-@import "tailwindcss"
+@import "tailwindcss";
+
+/* warna brand CSinAja -> bisa dipakai sebagai class: bg-navy, text-teal, dst */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-navy: #082E68;
+  --color-navy-light: #0F4C9C;
+  --color-teal: #00B5A5;
+  --color-teal-dark: #00968A;
+  --color-mint: #EAF7FC;
+}
+
+body {
+  @apply bg-mint text-slate-800 antialiased;
+}
+
+/* latar area chat: pola titik halus */
+.chat-pattern {
+  background-color: #F8FAFC;
+  background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+  background-size: 18px 18px;
+}

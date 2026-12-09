@@ -1,8 +1,10 @@
 # CSinAja
 
+Aplikasi customer service realtime: customer chat dengan agen CS lewat Socket.IO, dibantu AI (Gemini).
+
 ## Menjalankan aplikasi
 
-Jalankan server dan client di dua terminal:
+Salin `server/.env.example` menjadi `server/.env` dan isi `GEMINI_API_KEY`. Lalu jalankan server dan client di dua terminal:
 
 ```sh
 cd server
@@ -27,20 +29,39 @@ Buka `http://localhost:5173`.
 | Customer | `customer2` | `customer123` |
 | Customer | `customer3` | `customer123` |
 
-Akun demo dikonfigurasi di `server/config/demoAccounts.js`. Untuk deployment, ganti dengan autentikasi dan penyimpanan akun yang sesuai.
+## Fitur
 
-## Fitur Gemini
+- Chat realtime customer ↔ agen CS (satu room per customer)
+- Status online, indikator mengetik, dan status dibaca
+- **AI:** balasan otomatis saat agen offline, dan tombol **Saran Balasan AI** untuk agen
 
-Salin `server/.env.example` menjadi `server/.env`, lalu isi `GEMINI_API_KEY` dengan API key dari Google AI Studio. Server memakai `GEMINI_MODEL` dari environment, dengan default `gemini-2.5-flash`.
+## Struktur client
 
-- Jika semua agen CS offline, customer menerima balasan otomatis. Tanpa API key atau saat API gagal, server mengirim balasan fallback.
-- Agen dapat memakai tombol **Saran Balasan AI** pada `/admin/chat`; pilihan sarannya masuk ke kolom draft dan tidak langsung terkirim.
-- Endpoint `POST /api/conversations/:conversationId/smart-replies` memerlukan token sesi agen melalui header `Authorization: Bearer <token>`.
+| Folder | Isi |
+| --- | --- |
+| `src/views` | Halaman: Login, Chat (customer), Admin (agen), BaseLayout (navguard) |
+| `src/components` | Navbar, ChatBox (kotak chat), ConversationList (inbox agen) |
+| `src/contexts` | React Context: `authContext` untuk user yang sedang login |
+| `src/stores` | Zustand: `useChat` untuk semua state chat + event socket |
+| `src/contants` | `baseUrl` dan instance `socket` |
 
-## Fitur chat
+## Struktur server
 
-- Sesi login divalidasi server dan disimpan di RAM.
-- Setiap customer memiliki room komplain sendiri.
-- Halaman `/chat` dipakai customer; `/admin/chat` dipakai agen CS untuk memilih dan membalas percakapan.
-- Chat mendukung riwayat selama server hidup, status online, indikator typing, dan status dibaca.
-- Sesi, percakapan, dan status baca terhapus saat server restart.
+| File | Isi |
+| --- | --- |
+| `app.js` | Setup Express + Socket.IO |
+| `routes/index.js` | Daftar endpoint REST |
+| `controllers/Controller.js` | Login, logout, saran balasan AI |
+| `middlewares/authentication.js` | Cek token `Bearer` |
+| `socket/index.js` | Semua event Socket.IO (join, kirim, dibaca, mengetik, online) |
+| `helpers/store.js` | Akun demo + data chat di RAM |
+| `helpers/gemini.js` | Fitur AI (Gemini) |
+
+## Deploy
+
+- Client: isi `VITE_BASE_URL` (lihat `client/.env.example`) dengan URL server.
+- Server: isi `CLIENT_URL` di `.env` dengan URL client.
+
+Dokumentasi API: [server/api_doc.md](server/api_doc.md)
+
+Data disimpan di RAM, jadi sesi dan chat hilang saat server restart.

@@ -1,31 +1,24 @@
 require('dotenv').config();
 
 const express = require('express');
+const cors = require('cors');
 const { createServer } = require('node:http');
 const { Server } = require('socket.io');
-const authRoutes = require('./routes/authRoutes');
-const smartReplyRoutes = require('./routes/smartReplyRoutes');
-const initSocket = require('./sockets');
+const router = require('./routes');
+const initSocket = require('./socket');
+
+const PORT = process.env.PORT || 3000;
+// Saat deploy, isi CLIENT_URL di .env dengan URL client
+const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
 
 const app = express();
-const PORT = process.env.PORT || 3000;
-
-app.use((req, res, next) => {
-  res.setHeader('Access-Control-Allow-Origin', 'http://localhost:5173');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  if (req.method === 'OPTIONS') return res.sendStatus(204);
-  return next();
-});
+app.use(cors({ origin: CLIENT_URL }));
 app.use(express.json());
-app.use('/', authRoutes);
-app.use('/api/conversations', smartReplyRoutes);
+app.use(router);
 
+// Express (REST API) dan Socket.IO jalan di server yang sama
 const server = createServer(app);
-const io = new Server(server, {
-  cors: { origin: ['http://localhost:5173'] },
-});
-
+const io = new Server(server, { cors: { origin: CLIENT_URL } });
 initSocket(io);
 
 server.listen(PORT, () => {
