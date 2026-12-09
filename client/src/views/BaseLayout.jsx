@@ -13,9 +13,9 @@ export default function BaseLayout() {
     if (pathname === "/chat" && user.role !== "customer") return <Navigate to="/admin/chat" />
 
     return (
-        <div className="h-dvh flex flex-col gap-3 md:gap-4 p-3 md:p-4 bg-gradient-to-br from-mint via-white to-teal/10">
+        <div className="h-dvh flex flex-col md:flex-row bg-slate-100">
             <Navbar />
-            <main className="flex-1 min-h-0">
+            <main className="flex-1 min-h-0 min-w-0 p-3 md:p-5">
                 <Outlet />
             </main>
         </div>
